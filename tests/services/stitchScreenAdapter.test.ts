@@ -95,3 +95,10 @@ test('foto de fundo explícita prevalece sobre alinhamento central no hero', () 
   const centeredEditorial = extractStitchVisuals('<section class="text-center"><div><img src="https://example.com/photo.jpg"/></div><h1>Barbearia</h1></section>');
   assert.equal(centeredEditorial.appearance?.heroLayout, 'minimal');
 });
+
+test('restaurant desktop ids (filosofia, experiencias, reservas) keep the five semantic sections', () => {
+  const html = '<section class="relative"><h1>Cozinha autoral</h1></section>' +
+    '<section id="filosofia"></section><section id="experiencias"></section>' +
+    '<section id="reservas"></section><section id="localizacao"></section>';
+  assert.deepEqual(extractStitchVisuals(html).sectionOrder, ['hero', 'about', 'services', 'contact', 'location']);
+});
