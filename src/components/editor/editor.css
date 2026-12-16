@@ -548,6 +548,10 @@
   .adv-navigator-col,
   .adv-inspector-col { overflow-y: auto; overscroll-behavior: contain; }
   .adv-drawer-toggle { display: flex; }
+  /* Fechados, ficam no canto inferior para não cobrir o texto do editor. */
+  .adv-drawer-toggle[aria-expanded="false"] { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+  .adv-drawer-toggle-nav[aria-expanded="false"] { left: auto; right: 56px; }
+  .adv-drawer-toggle-insp[aria-expanded="false"] { right: 12px; }
   .adv-preview-col { padding-top: 52px; }
 }
 
