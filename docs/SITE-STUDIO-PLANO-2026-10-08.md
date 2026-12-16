@@ -25,3 +25,9 @@ Permitir que o usuário personalize um site gerado em uma interface com controle
 ## Dependências
 
 Antes da implementação, concluir a revisão visual do renderer com captura Stitch da mesma geração e um conjunto de demonstrações por nicho. O editor poderá ajustar um design estável, mas não corrigirá sozinho a conversão parcial Stitch → Blueprint → SiteRenderer.
+
+### Situação das dependências em 16/12/2026
+
+- Rodapé, ação da abertura e orientação de pendências no editor: concluídos (PRs #21 e #23).
+- Revisão visual com captura Stitch da mesma geração: pendente, depende de acesso à conta Stitch (ver `STITCH-TAREFA-4-2026-12-16.md`).
+- Conjunto de demonstrações por nicho: pendente.

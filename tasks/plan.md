@@ -26,7 +26,7 @@ As tarefas executáveis e seus critérios estão em [todo.md](todo.md). Este pla
 | Repositórios de dados, persistência remota e estado de sincronização | Definir migração, isolamento e autenticação antes de escolher/provisionar serviços. |
 | Busca reutilizável de leads e importação Excel/CSV | Inventariar funcionalidades existentes; preservar identidade e deduplicação. |
 | Dashboard: navegação, gráficos e desempenho | Conferir entregas existentes antes de criar novas; medir antes de otimizar. |
-| Mídia do negócio, mídia gerada e otimização | Reconciliar nomenclatura C.2–C.5: memória e documentos antigos divergem; não declarar fase homologada sem evidência atual. |
+| Mídia do negócio, mídia gerada e otimização | Numeração canônica em `openspec/changes/site-builder-media-pipeline/tasks.md` (C.2 negócio, C.3 IA, C.4 otimização; sem C.5). Não declarar fase homologada sem evidência atual. |
 | Enriquecimento Apify/Bright Data e dados CNPJ | Reutilizar o plano multi-provider existente; manter OSM como fonte geográfica e procedência explícita. |
 | Site Studio | Reutilizar blueprint, renderer e manifesto atuais; não duplicar editor nem contornar gates comerciais. |
 

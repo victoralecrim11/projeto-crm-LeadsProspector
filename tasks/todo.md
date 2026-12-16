@@ -38,7 +38,9 @@ Dependência: tarefa 3 e referência Stitch acessível da mesma geração. Escop
 Arquivos: relatórios em `docs/`, plano existente do Site Studio e fixtures somente quando justificadas.
 Verificação: evidências rastreáveis; não substituir validação ao vivo por fixtures.
 
+Situação em 16/12/2026: **bloqueada**. A geração Farroupilha de 14/10 (projeto Stitch `15578640122578686644`, PARTIAL/COHERENCE_FAILED) existe, mas as capturas salvas expiraram (HTTP 403) e o projeto não abre sem login na conta Google dona dele. Detalhes em `docs/STITCH-TAREFA-4-2026-12-16.md`.
+
 ## Registro do backlog
 - [x] Reconciliar commits da sessão e geração Farroupilha com a memória histórica.
 - [x] Registrar melhorias observadas e sequência, sem duplicar roadmap de features futuras.
-- [ ] Reconciliar numeração histórica das fases de mídia antes de executá-las.
+- [x] Reconciliar numeração histórica das fases de mídia antes de executá-las. (16/12: fonte canônica é `openspec/changes/site-builder-media-pipeline/tasks.md`: C.0 e C.1 concluídas, C.2 mídia do negócio, C.3 ilustração por IA, C.4 otimização. Não existe C.5 definida.)
