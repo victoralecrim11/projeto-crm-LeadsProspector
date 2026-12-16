@@ -11,7 +11,9 @@ export function confirmedContactLinks(context: LeadSiteContext): ConfirmedContac
   const links: ConfirmedContactLink[] = [];
   const phone = phoneDigits(context.contact.phone);
   const whatsapp = whatsappDigits(context.contact.whatsapp);
-  if (phone) links.push({ kind: "phone", href: "tel:+" + phone, label: context.contact.phone });
+  // Número nacional (DDD + telefone) recebe o 55; com "+" explícito, o código informado é preservado.
+  const tel = context.contact.phone.trim().startsWith("+") ? phone : whatsappDigits(context.contact.phone);
+  if (phone) links.push({ kind: "phone", href: "tel:+" + tel, label: context.contact.phone });
   if (whatsapp) links.push({ kind: "whatsapp", href: "https://wa.me/" + whatsapp, label: "Conversar no WhatsApp" });
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(context.contact.email)) {
     links.push({ kind: "email", href: "mailto:" + context.contact.email, label: context.contact.email });

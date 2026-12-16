@@ -25,7 +25,15 @@ test("abertura navega apenas para seções existentes sem liberar publicação c
 test("ação automática prioriza contato válido e não reutiliza promessa do canal ausente", () => {
   const contacts = { ...context, contact: { ...context.contact, phone: "3133333333", email: "contato@example.com" } };
   const requested = { ...blueprint, hero: { ...blueprint.hero, ctaType: "whatsapp" as const, ctaText: "Reservar no WhatsApp" } };
-  assert.deepEqual(resolveHeroAction(requested, contacts), { href: "tel:+3133333333", label: "Ligar agora", commercial: true });
+  assert.deepEqual(resolveHeroAction(requested, contacts), { href: "tel:+553133333333", label: "Ligar agora", commercial: true });
+  for (const [phone, href] of [
+    ["(31) 99999-9999", "tel:+5531999999999"],
+    ["+55 31 3333-3333", "tel:+553133333333"],
+    ["553133333333", "tel:+553133333333"],
+    ["+1 415 555 2671", "tel:+14155552671"],
+  ]) {
+    assert.equal(resolveHeroAction(requested, { ...contacts, contact: { ...contacts.contact, phone } })?.href, href, phone);
+  }
   assert.equal(resolveHeroAction(blueprint, { ...contacts, contact: { ...contacts.contact, whatsapp: "31999999999" } })?.label, "Conversar no WhatsApp");
   assert.equal(resolveHeroAction(blueprint, { ...contacts, contact: { ...contacts.contact, phone: "123" } })?.href, "mailto:contato@example.com");
 });
