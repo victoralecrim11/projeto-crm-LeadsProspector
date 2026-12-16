@@ -24,3 +24,20 @@ export function resolveCtaHref(blueprint: GeneratedSiteBlueprint, context: LeadS
   if (blueprint.hero.ctaType === "contact") return blueprint.sections.contact && links.length ? "#contact" : "";
   return links.find((link) => link.kind === blueprint.hero.ctaType)?.href ?? "";
 }
+
+/** Resolve uma ação útil sem transformar navegação em conversão comercial. */
+export function resolveHeroAction(blueprint: GeneratedSiteBlueprint, context: LeadSiteContext) {
+  const requested = resolveCtaHref(blueprint, context);
+  if (requested) return { href: requested, label: blueprint.hero.ctaText || 'Entrar em contato', commercial: true };
+  const links = confirmedContactLinks(context);
+  const contact = links.find(link => link.kind === 'whatsapp')
+    ?? links.find(link => link.kind === 'phone') ?? links.find(link => link.kind === 'email');
+  if (contact) return {
+    href: contact.href,
+    label: contact.kind === 'whatsapp' ? 'Conversar no WhatsApp' : contact.kind === 'phone' ? 'Ligar agora' : 'Enviar e-mail',
+    commercial: true,
+  };
+  if (blueprint.sections.services && blueprint.services.length) return { href: '#services', label: 'Conhecer os serviços', commercial: false };
+  if (blueprint.sections.about) return { href: '#about', label: 'Conhecer o negócio', commercial: false };
+  return null;
+}
