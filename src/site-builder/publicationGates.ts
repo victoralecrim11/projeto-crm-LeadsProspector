@@ -1,4 +1,4 @@
-import { confirmedContactLinks, resolveCtaHref } from "./contactLinks.js";
+import { confirmedContactLinks, resolveHeroAction } from "./contactLinks.js";
 import type { MediaManifest } from "./contracts/media.js";
 import type { GeneratedSiteBlueprint, LeadSiteContext } from "./types.js";
 
@@ -26,7 +26,8 @@ export function evaluatePublicationReadiness(input: {
 }): PublicationReadiness {
   const { blueprint, context, contentReviewed, mediaManifest } = input;
   const contactLinks = confirmedContactLinks(context);
-  const ctaHref = resolveCtaHref(blueprint, context);
+  const action = resolveHeroAction(blueprint, context);
+  const ctaHref = action?.commercial ? action.href : '';
   const pendingServices = blueprint.services.filter((service) => service.source === "ai_suggestion");
   const pendingMedia = mediaManifest?.entries.filter((entry) => entry.reviewStatus === "selected") ?? [];
 

@@ -4,6 +4,7 @@ import type { GeneratedSiteBlueprint } from "../../site-builder/types";
 import type { SiteUserOverrides } from "../../site-builder/contracts/overrides";
 import type { VisualVariants } from "../../site-builder/types";
 import { addExampleServicePrices } from "../../site-builder/exampleServicePrices";
+import { suggestConciseAbout } from "../../site-builder/commercialReview";
 
 const SECTION_LABELS: Record<string, string> = {
   hero: "Abertura",
@@ -69,6 +70,7 @@ export const SectionInspector: React.FC<Props> = ({
   onChangeOverrides,
 }) => {
   const label = SECTION_LABELS[sectionId] ?? sectionId;
+  const conciseAbout = suggestConciseAbout(effectiveBlueprint.about.description);
   const blueprintWithExamplePrices = addExampleServicePrices(draftBlueprint, businessCategory);
   const canAddExamplePrices = blueprintWithExamplePrices.services.some(
     (service, index) => service.price !== draftBlueprint.services[index]?.price,
@@ -192,12 +194,12 @@ export const SectionInspector: React.FC<Props> = ({
               }
             >
               {["none", "contact", "phone", "whatsapp"].map((t) => (
-                <option key={t}>{t}</option>
+                <option key={t} value={t}>{{ none: "Automático", contact: "Seção Contato", phone: "Telefone", whatsapp: "WhatsApp" }[t]}</option>
               ))}
             </select>
           </label>
           <p className="adv-inspector-hint">
-            Canais ausentes nos dados do lead são omitidos na página exportada.
+            Sem o canal escolhido, usamos outro contato válido. Sem contatos, o botão leva a Serviços ou Sobre, quando disponíveis. No modo automático, o texto acompanha o destino.
           </p>
           {/* Media */}
           {effectiveBlueprint.hero.assetId && (
@@ -229,6 +231,16 @@ export const SectionInspector: React.FC<Props> = ({
           {field("Descrição", "si-about-desc", effectiveBlueprint.about.description, (v) =>
             onChangeBlueprint({ ...draftBlueprint, about: { ...draftBlueprint.about, description: v } }), true,
           )}
+          {conciseAbout ? (
+            <details key={effectiveBlueprint.about.description}>
+              <summary>Sugestão de concisão</summary>
+              <p className="adv-inspector-hint">Apenas parágrafos idênticos foram removidos. Confira antes de aplicar.</p>
+              <p style={{ whiteSpace: "pre-wrap" }}>{conciseAbout}</p>
+              <button type="button" className="adv-confirm-service-btn" onClick={() =>
+                onChangeBlueprint({ ...draftBlueprint, about: { ...draftBlueprint.about, description: conciseAbout } })
+              }>Aplicar texto sem repetições</button>
+            </details>
+          ) : <p className="adv-inspector-hint">Para tornar o texto mais conciso, revise frases repetitivas preservando os fatos confirmados. Não encontramos parágrafos idênticos para remover automaticamente.</p>}
           {effectiveBlueprint.about.assetId && (
             <button
               type="button"

@@ -29,6 +29,7 @@ import type { MediaManifest } from "../site-builder/contracts/media";
 import type { SiteUserOverrides } from "../site-builder/contracts/overrides";
 import { applySiteUserOverrides } from "../site-builder/overridesResolver";
 import { evaluatePublicationReadiness } from "../site-builder/publicationGates";
+import { CommercialReviewNotice } from "./editor/CommercialReviewNotice";
 import { useEditorHistory } from "../site-builder/hooks/useEditorHistory";
 import {
   PanelsTopLeft,
@@ -626,6 +627,7 @@ const ProjectEditor: React.FC<{ project?: Project }> = ({ project }) => {
               )}
               <GenerationFallbackNotice generation={project.aiGeneration} />
               <StitchAdaptationNotice design={project?.siteDesign} />
+              <CommercialReviewNotice blueprint={effectiveDraft} context={project.siteContext} />
               {busy && <p role="status">Processando…</p>}
               {!reviewed && (
                 <p className="rounded-xl p-3 bg-amber-950 text-amber-200 mb-3">

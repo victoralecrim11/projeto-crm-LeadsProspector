@@ -1,6 +1,6 @@
 import React from "react";
 import type { GeneratedSiteBlueprint, LeadSiteContext } from "../types";
-import { resolveCtaHref } from "../contactLinks";
+import { resolveHeroAction } from "../contactLinks";
 import type { MediaManifest, MediaManifestEntry } from "../contracts/media";
 export type SectionProps = {
   blueprint: GeneratedSiteBlueprint;
@@ -45,8 +45,8 @@ export function findSectionMedia(
 }
 
 export function Cta({ blueprint: b, context }: SectionProps) {
-  const href = resolveCtaHref(b, context);
-  return href ? <a className="cta" href={href}>{b.hero.ctaText || "Entrar em contato"}<span aria-hidden="true"> ↗</span></a> : null;
+  const action = resolveHeroAction(b, context);
+  return action ? <a className="cta" href={action.href}>{action.label}<span aria-hidden="true"> ↗</span></a> : null;
 }
 export function Eyebrow({ context }: SectionProps) {
   return <p className="eyebrow">{context.business.category} · {context.business.city}</p>;
