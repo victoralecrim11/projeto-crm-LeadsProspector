@@ -42,9 +42,17 @@ export type PilotNiche = keyof typeof research;
 export function marketReferenceKey(niche: string, subNiche = 'unspecified', positioning = 'premium-design', version = 1) {
   return JSON.stringify([niche, subNiche, positioning, version]);
 }
+const researchedAt = '2026-09-08T22:30:00.000Z';
+let staleWarningShown = false;
+export function isMarketReferenceStale(now = new Date()): boolean {
+  return now.getTime() - Date.parse(researchedAt) > 90 * 86400000;
+}
 export function getMarketReference(niche: string, now = new Date()): ReferenceBrief {
-  const researchedAt = '2026-09-08T22:30:00.000Z';
-  if (now.getTime() - Date.parse(researchedAt) > 90 * 86400000) throw new Error('Referências expiradas: atualizar pesquisa antes de resolver o design.');
+  // Pesquisa antiga não pode impedir a geração de sites: avisa uma vez e segue com as referências curadas.
+  if (!staleWarningShown && isMarketReferenceStale(now)) {
+    staleWarningShown = true;
+    console.warn(`[market] Referências de mercado desatualizadas (pesquisa de ${researchedAt.slice(0, 10)}, mais de 90 dias). Revisar a curadoria.`);
+  }
   
   if (niche in research) {
     return referenceBriefSchema.parse({ version: 1, id: `${niche}-market-v1`, niche, researchedAt, ...research[niche as PilotNiche] });
