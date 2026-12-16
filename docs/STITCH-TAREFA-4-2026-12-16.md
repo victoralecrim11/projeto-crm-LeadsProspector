@@ -1,6 +1,6 @@
 # Tarefa 4 - comparacao Stitch x previa x exportacao
 
-Data: 16/12/2026. Resultado: **parcial**. As telas do Stitch foram inspecionadas na conta dona e a causa do `COHERENCE_FAILED` foi identificada. A comparacao com previa e ZIP do mesmo lead no CRM nao foi feita. Nenhuma geracao nova foi solicitada e nenhum gate foi alterado.
+Data: 16/12/2026. Resultado: **concluida por replay**. A causa do `COHERENCE_FAILED` foi identificada e corrigida (PR #25), e Stitch, previa e ZIP do mesmo lead foram comparados (secao "Replay apos a correcao"). Nenhuma geracao nova foi solicitada e nenhum gate foi alterado.
 
 ## Geracao analisada
 
@@ -36,7 +36,29 @@ O lead (OSM `node/353134374`) nao tem telefone, endereco, horario nem equipe. A 
 
 Esses dados nao podem chegar a previa publicavel nem ao ZIP.
 
-## Pendente
+## Replay apos a correcao (main `00786eb`)
 
-1. Apos o merge da correcao, reprocessar ou refazer a geracao deste lead (pode consumir cota do Stitch) e registrar o status real.
-2. Comparar Stitch x previa x ZIP do mesmo lead em 390 e 1440 px, incluindo a ausencia do conteudo inventado listado acima.
+As duas telas existentes foram baixadas por `get_screen` (leitura, sem geracao) e o replay rodou sobre uma copia temporaria de `.stitch/runtime`, com timestamps renovados so na copia por causa do TTL de 60 min. O job original nao foi alterado.
+
+| Verificacao | Resultado |
+|---|---|
+| Secoes lidas no desktop, leitor corrigido | `hero, about, services, contact, location` |
+| Consumidor real, artefatos antigos | `PARTIAL` (`section membership mismatch`) |
+| Consumidor real, secoes desktop relidas | `PAIRED`, 3 alternativas |
+| Previa demo x `index.html` do ZIP demo | identicos byte a byte |
+| Conteudo inventado pelo Stitch nos 7 arquivos do ZIP | nenhum dos termos verificados |
+| Links `tel:`, `mailto:`, `wa.me` | nenhum |
+| Overflow horizontal em 390 e 1440 px | 0 px nos dois |
+
+O site foi montado de forma deterministica (`blueprintFromDesign` + `constrainBlueprint`, modo demo, sem servicos sugeridos); a etapa de texto por LLM nao foi executada.
+
+## Diferencas Stitch x site do CRM
+
+- Mantidos: paleta terracota, Playfair Display nos titulos, hero dividido no desktop.
+- Sem fotos: o CRM usa bloco de cor e inicial do nome (imagens do Stitch nao sao assets licenciados).
+- Sem secao de servicos: o lead nao tem servicos confirmados.
+- Contato e localizacao aparecem como "em confirmacao", sem formulario, mapa ou horario.
+
+## Pendencia visual encontrada
+
+- Em 390 px ha um vazio de cerca de 100 px entre o bloco colorido do hero e a linha "Restaurante em Belo Horizonte".
