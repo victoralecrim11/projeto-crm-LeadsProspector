@@ -83,7 +83,7 @@ test('market isolation, freshness and mutation isolation', async () => {
   a.referenceBrief.market.patterns[0] = 'mutation';
   assert.notEqual(getMarketReference('dentistry', date).patterns[0], 'mutation');
   // Após 90 dias a pesquisa é sinalizada como desatualizada, mas continua disponível.
-  const stale = new Date('2027-01-01');
+  const stale = new Date('2027-06-01');
   assert.equal(isMarketReferenceStale(date), false);
   assert.equal(isMarketReferenceStale(stale), true);
   assert.deepEqual(getMarketReference('dentistry', stale), getMarketReference('dentistry', date));

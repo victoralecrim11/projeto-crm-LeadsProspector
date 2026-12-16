@@ -8,7 +8,7 @@ Esta pasta é a fonte operacional do Site Builder. Não há outra pasta Guidance
 | `index.ts` | Catálogo interno que compõe as responsabilidades | Registra legacy-default e pilotFamilies |
 | `foundations/` | Princípios e adaptação de LeadSiteContext para BusinessContext | Adaptador puro, sem classificação inferida |
 | `niches/index.ts` | Estado das regras de nicho e pilotos conhecidos | Pilotos (dentistry, restaurant) com pesquisa curada |
-| `niches/market.ts` | Referências de mercado curadas para nichos piloto | Pesquisa verificada 2026-09-08; após 90 dias emite aviso de desatualização, sem bloquear a geração |
+| `niches/market.ts` | Referências de mercado curadas para nichos piloto | Pesquisa verificada 2026-12-16; após 90 dias emite aviso de desatualização, sem bloquear a geração |
 | `design-families/legacy-default.ts` | Apresentação legada e adaptação para DesignSpecification | CSS, paletas e fallback existentes consumidos pelo renderer |
 | `design-families/pilots.ts` | Famílias de design para nichos piloto | health-trust (dentistry), hospitality-editorial (restaurant) |
 | `generation/` | Ordem alvo e capacidades implementadas/ausentes | Pesquisa implementada para pilotos; mídia não implementada |

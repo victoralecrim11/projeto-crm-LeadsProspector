@@ -1,6 +1,6 @@
 import { referenceBriefSchema, type ReferenceBrief } from '../../contracts/index.js';
 
-// Curated research, checked 2026-09-08. Only reusable patterns, never lead data.
+// Curated research, checked 2026-12-16. Only reusable patterns, never lead data.
 const research = {
   dentistry: {
     references: [
@@ -23,8 +23,8 @@ const research = {
   barbershop: {
     references: [
       { url: 'https://www.murdocklondon.com/', reason: 'Apresentação direta de serviços de barbearia, tom clássico e agendamento claro.' },
-      { url: 'https://www.fellowbarber.com/', reason: 'Estética contemporânea urbana, tipografia limpa e lista objetiva de serviços.' },
-      { url: 'https://www.barbeariacorleone.com.br/', reason: 'Referência brasileira: identidade vintage-industrial, serviços e unidades sem inventar filiais.' },
+      { url: 'https://www.fellowbarber.com/', reason: 'Estética contemporânea urbana, agendamento separado por cidade e serviços em página própria.' },
+      { url: 'https://www.barbeariacorleone.com.br/', reason: 'Referência brasileira: identidade vintage de barbearia clássica, lista de serviços e unidades; não inventar filiais.' },
     ],
     patterns: [
       'Contraste escuro ou neutro quente com foco em serviços essenciais e agendamento.',
@@ -42,7 +42,7 @@ export type PilotNiche = keyof typeof research;
 export function marketReferenceKey(niche: string, subNiche = 'unspecified', positioning = 'premium-design', version = 1) {
   return JSON.stringify([niche, subNiche, positioning, version]);
 }
-const researchedAt = '2026-09-08T22:30:00.000Z';
+const researchedAt = '2026-12-16T13:00:00.000Z';
 let staleWarningShown = false;
 export function isMarketReferenceStale(now = new Date()): boolean {
   return now.getTime() - Date.parse(researchedAt) > 90 * 86400000;
