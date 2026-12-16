@@ -1,21 +1,42 @@
-# Tarefa 4 - comparação Stitch x prévia x exportação
+# Tarefa 4 - comparacao Stitch x previa x exportacao
 
-Data: 16/12/2026. Resultado: **não executada (bloqueada por acesso à fonte)**. Nenhuma geração nova foi feita e nenhum gate foi alterado.
+Data: 16/12/2026. Resultado: **parcial**. As telas do Stitch foram inspecionadas na conta dona e a causa do `COHERENCE_FAILED` foi identificada. A comparacao com previa e ZIP do mesmo lead no CRM nao foi feita. Nenhuma geracao nova foi solicitada e nenhum gate foi alterado.
 
-## O que existe
+## Geracao analisada
 
-- Geração real do restaurante Farroupilha, 14/10/2026, `designProductionId` `719e4c45-6122-46ea-8431-643c0eac7828`.
-- Projeto Stitch `15578640122578686644`. Tela desktop `aed2f1168a2549ffa354b322ccc78a1d`; tela mobile principal `48b140bb72f542288f1430b6e7525546`.
-- Resultado registrado pelo job: `PARTIAL` / `COHERENCE_FAILED` (`section membership mismatch`).
-- Seções reconhecidas: desktop `hero, location`; mobile `hero, about, services, contact, location`. Fontes iguais nos dois (Playfair Display + Plus Jakarta Sans).
+- Restaurante Farroupilha, 14/10/2026, `designProductionId` `719e4c45-6122-46ea-8431-643c0eac7828`.
+- Projeto Stitch `15578640122578686644`. Desktop `aed2f1168a2549ffa354b322ccc78a1d` (1280x5348); mobile `48b140bb72f542288f1430b6e7525546` (390 px).
+- Resultado persistido pelo job: `PARTIAL` / `COHERENCE_FAILED` (`section membership mismatch`), com desktop `hero, location` e mobile `hero, about, services, contact, location`.
 
-## O que impede a comparação visual
+## Achado
 
-- Os `screenshotReference` salvos em `.stitch/runtime` retornam HTTP 403.
-- O projeto em stitch.google.com responde "doesn't exist or isn't shared with you" sem login.
+O desktop tem as cinco secoes. Ids no HTML da tela (View Code no Stitch):
 
-## Para retomar
+| Secao semantica | `id` no desktop | Reconhecido antes da correcao |
+|---|---|---|
+| hero | (sem id, contem o `h1`) | sim |
+| about | `filosofia` | nao |
+| services | `experiencias` | nao |
+| contact | `reservas` | nao |
+| location | `localizacao` | sim |
 
-1. Abrir o projeto logado na conta dona e exportar as telas desktop e mobile acima (ou deixar o navegador logado para o agente capturar).
-2. Exportar o ZIP de demonstração do mesmo lead no CRM.
-3. Comparar em 390 e 1440 px e registrar o resultado. A divergência de seções acima já impede PAIRED para esta geração; uma captura permite documentar as diferenças, não promover o resultado.
+`extractStitchVisuals` so reconhece ids presentes em `sectionAliases`. A divergencia de secoes foi, portanto, um falso negativo do leitor. A correcao adiciona os tres aliases e um teste de regressao.
+
+O status desta geracao continua `PARTIAL`: a correcao nao reprocessa jobs antigos, e outras verificacoes de coerencia ainda precisam passar numa nova execucao antes de qualquer `PAIRED`.
+
+## Conteudo do Stitch sem origem no lead
+
+O lead (OSM `node/353134374`) nao tem telefone, endereco, horario nem equipe. A tela desktop inclui, entre outros:
+
+- nome "Terraco Botanico" (o negocio e Farroupilha);
+- telefone `tel:+551130628840`;
+- horario "Aberto hoje das 19h as 23h30";
+- "Mariana Silveira, Chef Executiva";
+- "+60 rotulos vivos catalogados".
+
+Esses dados nao podem chegar a previa publicavel nem ao ZIP.
+
+## Pendente
+
+1. Apos o merge da correcao, reprocessar ou refazer a geracao deste lead (pode consumir cota do Stitch) e registrar o status real.
+2. Comparar Stitch x previa x ZIP do mesmo lead em 390 e 1440 px, incluindo a ausencia do conteudo inventado listado acima.

@@ -96,7 +96,7 @@ export function extractStitchVisuals(html: string): Partial<StitchRawVariant> {
   const bodyFont = font(families.body) ?? font(families['body-md']) ?? font(families.sans);
   const sections = [...html.matchAll(/<section\b[^>]*>([\s\S]*?)<\/section>/gi)];
   const hero = sections.find(s => /<h1\b/i.test(s[1]))?.[0] ?? '';
-  const servicesSection = sections.find(s => /\bid=["'](?:services|servicos)["']/i.test(s[0].split('>')[0]))?.[0] ?? '';
+  const servicesSection = sections.find(s => /\bid=["'](?:services|servicos|experiencias)["']/i.test(s[0].split('>')[0]))?.[0] ?? '';
   const serviceCardStyle = /(?:border-(?:2|4)|shadow-\[|font-(?:black|condensed))/.test(servicesSection)
     ? 'technical' as const
     : /rounded-(?:xl|2xl|3xl)/.test(servicesSection) ? 'soft' as const : undefined;
@@ -113,7 +113,7 @@ export function extractStitchVisuals(html: string): Partial<StitchRawVariant> {
     : backgroundImage ? 'full-bleed' as const
     : /text-center/.test(heroClass) ? 'minimal' as const : undefined;
   const spaceKey = /(?:^|[\s"'])py-([a-z-]+)/.exec(sections[1]?.[0].split('>')[0] ?? '')?.[1];
-  const sectionAliases: Record<string, string> = { hero: 'hero', inicio: 'hero', about: 'about', sobre: 'about', services: 'services', servicos: 'services', contact: 'contact', contato: 'contact', agendamento: 'contact', location: 'location', localizacao: 'location' };
+  const sectionAliases: Record<string, string> = { hero: 'hero', inicio: 'hero', about: 'about', sobre: 'about', filosofia: 'about', services: 'services', servicos: 'services', experiencias: 'services', contact: 'contact', contato: 'contact', agendamento: 'contact', reservas: 'contact', location: 'location', localizacao: 'location' };
   const sectionOrder = sections.flatMap(section => {
     if (/<h1\b/i.test(section[1])) return ['hero'];
     const id = /\bid=["']([a-z-]+)["']/i.exec(section[0].split('>')[0])?.[1];
