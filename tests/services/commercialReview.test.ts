@@ -1,3 +1,6 @@
+import React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { CommercialReviewNotice } from "../../src/components/editor/CommercialReviewNotice";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { blueprint, context } from "../fixtures/siteFixture";
@@ -56,3 +59,10 @@ test("concisão remove somente duplicatas exatas e preserva fatos únicos", () =
   assert.equal(suggestConciseAbout(""), null);
 });
 
+test("resumo da revisão comercial usa singular e plural", () => {
+  const complete = { ...context, contact: { ...context.contact, email: "contato@example.com", address: "Rua A, 123" } };
+  const one = { ...complete, contact: { ...complete.contact, address: "" } };
+  const html = (ctx: typeof context) => renderToStaticMarkup(React.createElement(CommercialReviewNotice, { blueprint, context: ctx }));
+  assert.match(html(one), /1 (<!-- -->)?orientação</);
+  assert.match(html(context), /2 (<!-- -->)?orientações</);
+});
