@@ -8,7 +8,7 @@ import { auditCurrentSite } from '../../server/services/research/currentSiteAudi
 import { authorizeWebsite, fetchWebsite, isPublicAddress, lookupForAddress } from '../../server/services/research/safeWebsite';
 import { generateStandardSite } from '../../server/services/research/designService';
 import { resolveStandardDesign, blueprintFromDesign, buildDesignSystemContract } from '../../src/site-builder/designPipeline';
-import { getMarketReference } from '../../src/site-builder/guidance/niches/market';
+import { getMarketReference, isMarketReferenceStale } from '../../src/site-builder/guidance/niches/market';
 import { renderSiteDocument } from '../../src/site-builder/renderer/SiteRenderer';
 import { createSiteZip } from '../../src/site-builder/exportSite';
 import { loadProjects, persistProjects } from '../../src/site-builder/projectPersistence';
@@ -82,7 +82,11 @@ test('market isolation, freshness and mutation isolation', async () => {
   assert.ok(!JSON.stringify(a.referenceBrief.market).includes('Fictícia'));
   a.referenceBrief.market.patterns[0] = 'mutation';
   assert.notEqual(getMarketReference('dentistry', date).patterns[0], 'mutation');
-  assert.throws(() => getMarketReference('dentistry', new Date('2027-01-01')));
+  // Após 90 dias a pesquisa é sinalizada como desatualizada, mas continua disponível.
+  const stale = new Date('2027-01-01');
+  assert.equal(isMarketReferenceStale(date), false);
+  assert.equal(isMarketReferenceStale(stale), true);
+  assert.deepEqual(getMarketReference('dentistry', stale), getMarketReference('dentistry', date));
 });
 test('design before blueprint, distinct families, missing facts omitted; Standard without provider', async () => {
   const results = [];
